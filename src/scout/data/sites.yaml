@@ -1,0 +1,4099 @@
+- name: github
+  url_template: https://github.com/{username}
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+  tags:
+  - dev
+  - code
+  country: US
+- name: gitlab
+  url_template: https://gitlab.com/{username}
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+  tags:
+  - dev
+  - code
+  country: US
+- name: bitbucket
+  url_template: https://bitbucket.org/{username}/
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+  tags:
+  - dev
+  - code
+  country: AU
+- name: codeberg
+  url_template: https://codeberg.org/{username}
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+  tags:
+  - dev
+  - code
+  country: DE
+- name: sourceforge
+  url_template: https://sourceforge.net/u/{username}/profile/
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+  tags:
+  - dev
+  - code
+  country: US
+- name: pypi
+  url_template: https://pypi.org/user/{username}/
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+  tags:
+  - dev
+  - python
+  country: US
+- name: npmjs
+  url_template: https://www.npmjs.com/~{username}
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+  tags:
+  - dev
+  - js
+  country: US
+- name: dockerhub
+  url_template: https://hub.docker.com/v2/users/{username}/
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+  tags:
+  - dev
+  - containers
+  country: US
+- name: huggingface
+  url_template: https://huggingface.co/{username}
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+  tags:
+  - dev
+  - ai
+  country: US
+- name: kaggle
+  url_template: https://www.kaggle.com/{username}
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+  tags:
+  - dev
+  - data
+  country: US
+- name: devto
+  url_template: https://dev.to/{username}
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+  tags:
+  - dev
+  - blog
+  country: US
+- name: habr
+  url_template: https://habr.com/ru/users/{username}/
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+  tags:
+  - dev
+  - tech
+  - blog
+  country: RU
+- name: hackernews
+  url_template: https://news.ycombinator.com/user?id={username}
+  check_type: body_regex
+  positive_status:
+  - 200
+  negative_regex: No such user\.
+  tags:
+  - dev
+  - tech
+  country: US
+- name: lobsters
+  url_template: https://lobste.rs/u/{username}
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+  tags:
+  - dev
+  - tech
+  country: US
+- name: codepen
+  url_template: https://codepen.io/{username}
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+  tags:
+  - dev
+  - design
+  country: US
+- name: replit
+  url_template: https://replit.com/@{username}
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+  tags:
+  - dev
+  - code
+  country: US
+- name: leetcode
+  url_template: https://leetcode.com/u/{username}/
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+  tags:
+  - dev
+  - coding
+  country: US
+- name: codeforces
+  url_template: https://codeforces.com/profile/{username}
+  check_type: redirect
+  positive_status:
+  - 200
+  negative_status:
+  - 302
+  - 404
+  tags:
+  - dev
+  - coding
+  country: RU
+- name: hackerrank
+  url_template: https://www.hackerrank.com/profile/{username}
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+  tags:
+  - dev
+  - coding
+  country: US
+- name: keybase
+  url_template: https://keybase.io/{username}
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+  tags:
+  - security
+  - crypto
+  country: US
+- name: hackerone
+  url_template: https://hackerone.com/{username}
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+  tags:
+  - security
+  country: US
+- name: bugcrowd
+  url_template: https://bugcrowd.com/{username}
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+  tags:
+  - security
+  country: US
+- name: tryhackme
+  url_template: https://tryhackme.com/p/{username}
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+  tags:
+  - security
+  country: GB
+- name: reddit
+  url_template: https://www.reddit.com/user/{username}/about.json
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+  tags:
+  - social
+  - forum
+  country: US
+- name: medium
+  url_template: https://medium.com/@{username}
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+  tags:
+  - blog
+  - social
+  country: US
+- name: substack
+  url_template: https://substack.com/@{username}
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+  tags:
+  - blog
+  - newsletter
+  country: US
+- name: telegram
+  url_template: https://t.me/{username}
+  check_type: body_regex
+  positive_status:
+  - 200
+  positive_regex: tgme_page_title
+  negative_regex: If you have <strong>Telegram</strong>, you can contact
+  tags:
+  - messenger
+  - social
+  country: AE
+- name: vk
+  url_template: https://vk.com/{username}
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+  tags:
+  - social
+  country: RU
+- name: pikabu
+  url_template: https://pikabu.ru/@{username}
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+  tags:
+  - social
+  - community
+  country: RU
+- name: youtube
+  url_template: https://www.youtube.com/@{username}
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+  tags:
+  - video
+  - social
+  country: US
+- name: twitch
+  url_template: https://www.twitch.tv/{username}
+  check_type: body_regex
+  positive_status:
+  - 200
+  positive_regex: '"login":"{username}"'
+  tags:
+  - video
+  - gaming
+  country: US
+- name: vimeo
+  url_template: https://vimeo.com/{username}
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+  tags:
+  - video
+  country: US
+- name: soundcloud
+  url_template: https://soundcloud.com/{username}
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+  tags:
+  - music
+  country: DE
+- name: lastfm
+  url_template: https://www.last.fm/user/{username}
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+  tags:
+  - music
+  country: GB
+- name: bandcamp
+  url_template: https://bandcamp.com/{username}
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+  tags:
+  - music
+  country: US
+- name: steam
+  url_template: https://steamcommunity.com/id/{username}
+  check_type: body_regex
+  positive_status:
+  - 200
+  negative_regex: The specified profile could not be found
+  tags:
+  - gaming
+  country: US
+- name: lichess
+  url_template: https://lichess.org/@/{username}
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+  tags:
+  - gaming
+  - chess
+  country: FR
+- name: chesscom
+  url_template: https://www.chess.com/member/{username}
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+  tags:
+  - gaming
+  - chess
+  country: US
+- name: itch_io
+  url_template: https://{username}.itch.io/
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+  tags:
+  - gaming
+  - indie
+  country: US
+- name: dribbble
+  url_template: https://dribbble.com/{username}
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+  tags:
+  - design
+  country: US
+- name: behance
+  url_template: https://www.behance.net/{username}
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+  tags:
+  - design
+  country: US
+- name: unsplash
+  url_template: https://unsplash.com/@{username}
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+  tags:
+  - photo
+  country: CA
+- name: flickr
+  url_template: https://www.flickr.com/people/{username}/
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+  tags:
+  - photo
+  country: US
+- name: pinterest
+  url_template: https://www.pinterest.com/{username}/
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+  tags:
+  - social
+  - photo
+  country: US
+- name: patreon
+  url_template: https://www.patreon.com/{username}
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+  tags:
+  - creator
+  country: US
+- name: boosty
+  url_template: https://boosty.to/{username}
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+  tags:
+  - creator
+  country: NL
+- name: producthunt
+  url_template: https://www.producthunt.com/@{username}
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+  tags:
+  - tech
+  - startup
+  country: US
+- name: gravatar
+  url_template: https://en.gravatar.com/{username}
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+  tags:
+  - profile
+  country: US
+- name: linktree
+  url_template: https://linktr.ee/{username}
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+  tags:
+  - profile
+  - links
+  country: AU
+- name: aboutme
+  url_template: https://about.me/{username}
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+  tags:
+  - profile
+  country: US
+- name: mastodon_social
+  url_template: https://mastodon.social/@{username}
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+  tags:
+  - social
+  - fediverse
+  country: DE
+- name: bluesky
+  url_template: https://bsky.app/profile/{username}.bsky.social
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+  tags:
+  - social
+  country: US
+- name: wikipedia
+  url_template: https://en.wikipedia.org/wiki/User:{username}
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+  tags:
+  - wiki
+  country: US
+- name: openstreetmap
+  url_template: https://www.openstreetmap.org/user/{username}
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+  tags:
+  - maps
+  country: GB
+- name: goodreads
+  url_template: https://www.goodreads.com/{username}
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+  tags:
+  - books
+  country: US
+- name: letterboxd
+  url_template: https://letterboxd.com/{username}/
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+  tags:
+  - movies
+  country: NZ
+- name: myanimelist
+  url_template: https://myanimelist.net/profile/{username}
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+  tags:
+  - anime
+  country: US
+- name: stackoverflow_meta
+  url_template: https://archive.org/details/@{username}
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+  tags:
+  - archive
+  country: US
+- name: speakerdeck
+  url_template: https://speakerdeck.com/{username}
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+  tags:
+  - slides
+  - tech
+  country: US
+- name: slideshare
+  url_template: https://www.slideshare.net/{username}
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+  tags:
+  - slides
+  country: US
+- name: 1000kitap
+  url_template: https://1000kitap.com/{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: 1337x
+  url_template: https://www.1337x.to/user/{username}/
+  tags: []
+  country: ''
+  check_type: body_regex
+  positive_status:
+  - 200
+  negative_regex: <title>Error\ something\ went\ wrong\.</title>
+- name: 23hq
+  url_template: https://www.23hq.com/{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: baekjoon
+  url_template: https://www.acmicpc.net/user/{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: bitchute
+  url_template: https://www.bitchute.com/channel/{username}/
+  tags: []
+  country: ''
+  check_type: body_regex
+  positive_status:
+  - 200
+  negative_regex: Not\ Found\ \-\ Unable\ to\ locate
+- name: op_gg
+  url_template: https://www.op.gg/summoners/kr/{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: crackmes_one
+  url_template: https://crackmes.one/user/{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: gab
+  url_template: https://gab.com/{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: gettr
+  url_template: https://gettr.com/user/{username}
+  tags: []
+  country: ''
+  check_type: body_regex
+  positive_status:
+  - 200
+  negative_regex: E_USER_NOTFOUND
+- name: oldschoolrunescape
+  url_template: https://secure.runescape.com/m=hiscore_oldschool/hiscorepersonal.ws?user1={username}
+  tags: []
+  country: ''
+  check_type: body_regex
+  positive_status:
+  - 200
+  negative_regex: No\ player
+- name: openai_community
+  url_template: https://community.openai.com/u/{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: otzovik
+  url_template: https://otzovik.com/profile/{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: poshmark
+  url_template: https://poshmark.com/closet/{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: inflearn
+  url_template: https://www.inflearn.com/users/@{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: rive
+  url_template: https://rive.app/@{username}/
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: 7cups
+  url_template: https://www.7cups.com/@{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: 9gag
+  url_template: https://www.9gag.com/u/{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: epicduel
+  url_template: https://epicduel.artix.com/charpage.asp?id={username}
+  tags: []
+  country: ''
+  check_type: body_regex
+  positive_status:
+  - 200
+  negative_regex: Search\ by\ Character\ Name
+- name: familjeliv
+  url_template: https://www.familjeliv.se/user/presentation/view/{username}
+  tags: []
+  country: ''
+  check_type: body_regex
+  positive_status:
+  - 200
+  negative_regex: Användaren\ finns\ inte\.
+- name: academia_edu
+  url_template: https://independent.academia.edu/{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: acast
+  url_template: https://shows.acast.com/{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: cryptocraft
+  url_template: https://www.cryptocraft.com/{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: airbit
+  url_template: https://airbit.com/{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: energyexch
+  url_template: https://www.energyexch.com/{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: airliners
+  url_template: https://www.airliners.net/user/{username}/profile/photos
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: forexfactory
+  url_template: https://www.forexfactory.com/{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: metalsmine
+  url_template: https://www.metalsmine.com/{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: manifold
+  url_template: https://manifold.markets/{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: aniworld
+  url_template: https://aniworld.to/user/profil/{username}
+  tags: []
+  country: ''
+  check_type: body_regex
+  positive_status:
+  - 200
+  negative_regex: Nicht\ gefunden
+- name: ddracenetwork
+  url_template: https://ddnet.org/players/{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: anilist
+  url_template: https://anilist.co/user/{username}/
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: justpaste
+  url_template: https://justpaste.it/u/{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: apple_developer
+  url_template: https://developer.apple.com/forums/profile/{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: kakao_chat
+  url_template: https://open.kakao.com/me/{username}
+  tags: []
+  country: ''
+  check_type: body_regex
+  positive_status:
+  - 200
+  negative_regex: This\ chatroom\ is\ no\ longer\ available\.
+- name: apple_discussions
+  url_template: https://discussions.apple.com/profile/{username}
+  tags: []
+  country: ''
+  check_type: body_regex
+  positive_status:
+  - 200
+  negative_regex: Looking\ for\ something\ in\ Apple\ Support\ Communities\?
+- name: kakao_story_account
+  url_template: https://story.kakao.com/{username}
+  tags: []
+  country: ''
+  check_type: body_regex
+  positive_status:
+  - 200
+  negative_regex: '"error":"profile_not_found"'
+- name: aparat
+  url_template: https://www.aparat.com/{username}/
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: kakao_story_channel
+  url_template: https://story.kakao.com/ch/{username}
+  tags: []
+  country: ''
+  check_type: body_regex
+  positive_status:
+  - 200
+  negative_regex: '"error":"profile_not_found"'
+- name: archive_of_our_own
+  url_template: https://archiveofourown.org/users/{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: arduino_forum
+  url_template: https://forum.arduino.cc/u/{username}/summary
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: asciinema
+  url_template: https://asciinema.org/~{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: ask_fedora
+  url_template: https://ask.fedoraproject.org/u/{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: atcoder
+  url_template: https://atcoder.jp/users/{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: bear_blog
+  url_template: https://{username}.bearblog.dev/
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: cara
+  url_template: https://cara.app/{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: crates_io
+  url_template: https://crates.io/users/{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: designspiration
+  url_template: https://www.designspiration.com/{username}/
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: discourse_meta
+  url_template: https://meta.discourse.org/u/{username}/summary
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: gpodder_net
+  url_template: https://gpodder.net/user/{username}/
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: inkitt
+  url_template: https://www.inkitt.com/{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: kattis
+  url_template: https://open.kattis.com/users/{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: micro_blog
+  url_template: https://micro.blog/{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: neocities
+  url_template: https://neocities.org/site/{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: nuget_gallery
+  url_template: https://www.nuget.org/profiles/{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: powershell_gallery
+  url_template: https://www.powershellgallery.com/profiles/{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: travellerspoint
+  url_template: https://www.travellerspoint.com/users/{username}/
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: sweclockers
+  url_template: https://www.sweclockers.com/medlem/{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: vjudge
+  url_template: https://VJudge.net/user/{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: audiojungle
+  url_template: https://audiojungle.net/user/{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: author_today
+  url_template: https://author.today/u/{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: autofrage
+  url_template: https://www.autofrage.net/nutzer/{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: avizo
+  url_template: https://www.avizo.cz/{username}/
+  tags: []
+  country: ''
+  check_type: redirect
+  positive_status:
+  - 200
+  negative_status:
+  - 301
+  - 302
+  - 404
+- name: aws_skills_profile
+  url_template: https://skillsprofile.skillbuilder.aws/user/{username}/
+  tags: []
+  country: ''
+  check_type: body_regex
+  positive_status:
+  - 200
+  negative_regex: shareProfileAccepted":false
+- name: booth
+  url_template: https://{username}.booth.pm/
+  tags: []
+  country: ''
+  check_type: redirect
+  positive_status:
+  - 200
+  negative_status:
+  - 301
+  - 302
+  - 404
+- name: bale
+  url_template: https://ble.ir/{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: bazar_cz
+  url_template: https://www.bazar.cz/{username}/
+  tags: []
+  country: ''
+  check_type: redirect
+  positive_status:
+  - 200
+  negative_status:
+  - 301
+  - 302
+  - 404
+- name: bezuzyteczna
+  url_template: https://bezuzyteczna.pl/uzytkownicy/{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: biggerpockets
+  url_template: https://www.biggerpockets.com/users/{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: bio_link
+  url_template: https://bio.link/{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: biohacking
+  url_template: https://forum.dangerousthings.com/u/{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: bionluk
+  url_template: https://bionluk.com/{username}
+  tags: []
+  country: ''
+  check_type: body_regex
+  positive_status:
+  - 200
+  negative_regex: Yetenekli\ Freelancer\ Platformu\ \|\ Bionluk
+- name: bitwarden_forum
+  url_template: https://community.bitwarden.com/u/{username}/summary
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: blipfoto
+  url_template: https://www.blipfoto.com/{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: blitz_tactics
+  url_template: https://blitztactics.com/{username}
+  tags: []
+  country: ''
+  check_type: body_regex
+  positive_status:
+  - 200
+  negative_regex: That\ page\ doesn't\ exist
+- name: blogger
+  url_template: https://{username}.blogspot.com
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: bookcrossing
+  url_template: https://www.bookcrossing.com/mybookshelf/{username}/
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: boardgamegeek
+  url_template: https://boardgamegeek.com/user/{username}
+  tags: []
+  country: ''
+  check_type: body_regex
+  positive_status:
+  - 200
+  negative_regex: '"isValid":true'
+- name: bravecommunity
+  url_template: https://community.brave.com/u/{username}/
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: breachsta_rs_forum
+  url_template: https://breachsta.rs/profile/{username}
+  tags: []
+  country: ''
+  check_type: body_regex
+  positive_status:
+  - 200
+  negative_regex: <title>Error\ \-\ BreachStars</title>
+- name: buymeacoffee
+  url_template: https://buymeacoff.ee/{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: buzzfeed
+  url_template: https://buzzfeed.com/{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: cfx_re_forum
+  url_template: https://forum.cfx.re/u/{username}/summary
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: cgtrader
+  url_template: https://www.cgtrader.com/{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: cnet
+  url_template: https://www.cnet.com/profiles/{username}/
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: cssbattle
+  url_template: https://cssbattle.dev/player/{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: ctan
+  url_template: https://ctan.org/author/{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: caddy_community
+  url_template: https://caddy.community/u/{username}/summary
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: car_talk_community
+  url_template: https://community.cartalk.com/u/{username}/summary
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: carbonmade
+  url_template: https://{username}.carbonmade.com
+  tags: []
+  country: ''
+  check_type: redirect
+  positive_status:
+  - 200
+  negative_status:
+  - 301
+  - 302
+  - 404
+- name: carrd
+  url_template: https://{username}.carrd.co/
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: career_habr
+  url_template: https://career.habr.com/{username}
+  tags: []
+  country: ''
+  check_type: body_regex
+  positive_status:
+  - 200
+  negative_regex: <h1>Ошибка\ 404</h1>
+- name: cashapp
+  url_template: https://cash.app/${username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: championat
+  url_template: https://www.championat.com/user/{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: chaos
+  url_template: https://chaos.social/@{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: chatujme_cz
+  url_template: https://profil.chatujme.cz/{username}
+  tags: []
+  country: ''
+  check_type: body_regex
+  positive_status:
+  - 200
+  negative_regex: Tento\ profil\ buď\ už\ neexistuje
+- name: choice_community
+  url_template: https://choice.community/u/{username}/summary
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: clapper
+  url_template: https://clapperapp.com/{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: cloudflarecommunity
+  url_template: https://community.cloudflare.com/u/{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: clozemaster
+  url_template: https://www.clozemaster.com/players/{username}
+  tags: []
+  country: ''
+  check_type: body_regex
+  positive_status:
+  - 200
+  negative_regex: Oh\ no!\ Player\ not\ found\.
+- name: clubhouse
+  url_template: https://www.clubhouse.com/@{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: code_snippet_wiki
+  url_template: https://codesnippets.fandom.com/wiki/User:{username}
+  tags: []
+  country: ''
+  check_type: body_regex
+  positive_status:
+  - 200
+  negative_regex: '"missing":""'
+- name: codecademy
+  url_template: https://www.codecademy.com/profiles/{username}
+  tags: []
+  country: ''
+  check_type: body_regex
+  positive_status:
+  - 200
+  negative_regex: This\ profile\ could\ not\ be\ found
+- name: codechef
+  url_template: https://www.codechef.com/users/{username}
+  tags: []
+  country: ''
+  check_type: redirect
+  positive_status:
+  - 200
+  negative_status:
+  - 301
+  - 302
+  - 404
+- name: codementor
+  url_template: https://www.codementor.io/@{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: coderwall
+  url_template: https://coderwall.com/{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: codesandbox
+  url_template: https://codesandbox.io/u/{username}
+  tags: []
+  country: ''
+  check_type: body_regex
+  positive_status:
+  - 200
+  negative_regex: Could\ not\ find\ user\ with\ username
+- name: codewars
+  url_template: https://www.codewars.com/users/{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: codolio
+  url_template: https://codolio.com/profile/{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: contently
+  url_template: https://{username}.contently.com/
+  tags: []
+  country: ''
+  check_type: redirect
+  positive_status:
+  - 200
+  negative_status:
+  - 301
+  - 302
+  - 404
+- name: coroflot
+  url_template: https://www.coroflot.com/{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: cplusplus
+  url_template: https://cplusplus.com/user/{username}
+  tags: []
+  country: ''
+  check_type: body_regex
+  positive_status:
+  - 200
+  negative_regex: <title>404\ Page\ Not\ Found</title>
+- name: cracked
+  url_template: https://www.cracked.com/members/{username}/
+  tags: []
+  country: ''
+  check_type: redirect
+  positive_status:
+  - 200
+  negative_status:
+  - 301
+  - 302
+  - 404
+- name: cracked_forum
+  url_template: https://cracked.ax/{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: credly
+  url_template: https://www.credly.com/users/{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: crevado
+  url_template: https://{username}.crevado.com
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: crowdin
+  url_template: https://crowdin.com/profile/{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: cryptohack
+  url_template: https://cryptohack.org/user/{username}/
+  tags: []
+  country: ''
+  check_type: redirect
+  positive_status:
+  - 200
+  negative_status:
+  - 301
+  - 302
+  - 404
+- name: cryptomator_forum
+  url_template: https://community.cryptomator.org/u/{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: cults3d
+  url_template: https://cults3d.com/en/users/{username}/creations
+  tags: []
+  country: ''
+  check_type: body_regex
+  positive_status:
+  - 200
+  negative_regex: Oh\ dear,\ this\ page\ is\ not\ working!
+- name: cyberdefenders
+  url_template: https://cyberdefenders.org/p/{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: dmoj
+  url_template: https://dmoj.ca/user/{username}
+  tags: []
+  country: ''
+  check_type: body_regex
+  positive_status:
+  - 200
+  negative_regex: No\ such\ user
+- name: dailymotion
+  url_template: https://www.dailymotion.com/{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: daum
+  url_template: https://cafe.daum.net/{username}
+  tags: []
+  country: ''
+  check_type: redirect
+  positive_status:
+  - 200
+  negative_status:
+  - 301
+  - 302
+  - 404
+- name: dcinside
+  url_template: https://gallog.dcinside.com/{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: dealabs
+  url_template: https://www.dealabs.com/profile/{username}
+  tags: []
+  country: ''
+  check_type: body_regex
+  positive_status:
+  - 200
+  negative_regex: La\ page\ que\ vous\ essayez
+- name: deviantart
+  url_template: https://www.deviantart.com/{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: digitalspy
+  url_template: https://forums.digitalspy.com/profile/{username}
+  tags: []
+  country: ''
+  check_type: body_regex
+  positive_status:
+  - 200
+  negative_regex: The\ page\ you\ were\ looking\ for\ could\ not\ be\ found\.
+- name: discogs
+  url_template: https://www.discogs.com/user/{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: discord_bio
+  url_template: https://discords.com/api-v2/bio/details/{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: discuit
+  url_template: https://discuit.org/@{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: discuss_elastic_co
+  url_template: https://discuss.elastic.co/u/{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: disquiet
+  url_template: https://disquiet.io/@{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: disqus
+  url_template: https://disqus.com/{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: docker_hub
+  url_template: https://hub.docker.com/u/{username}/
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: donationalerts
+  url_template: https://www.donationalerts.com/r/{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: douban
+  url_template: https://www.douban.com/people/{username}/
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: duolingo
+  url_template: https://www.duolingo.com/profile/{username}
+  tags: []
+  country: ''
+  check_type: body_regex
+  positive_status:
+  - 200
+  negative_regex: \{{"users":\[\]\}}
+- name: dzen
+  url_template: https://dzen.ru/{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: eintracht_frankfurt_forum
+  url_template: https://community.eintracht.de/fans/{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: empretienda_ar
+  url_template: https://{username}.empretienda.com.ar
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: envato_forum
+  url_template: https://forums.envato.com/u/{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: exposure
+  url_template: https://{username}.exposure.co/
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: exophase
+  url_template: https://www.exophase.com/user/{username}/
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: eyeem
+  url_template: https://www.eyeem.com/u/{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: fameswap
+  url_template: https://fameswap.com/user/{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: fandom
+  url_template: https://community.fandom.com/wiki/User:{username}
+  tags: []
+  country: ''
+  check_type: body_regex
+  positive_status:
+  - 200
+  negative_regex: '"missing":""'
+- name: fanpop
+  url_template: https://www.fanpop.com/fans/{username}
+  tags: []
+  country: ''
+  check_type: redirect
+  positive_status:
+  - 200
+  negative_status:
+  - 301
+  - 302
+  - 404
+- name: filmow
+  url_template: https://filmow.com/usuario/{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: finanzfrage
+  url_template: https://www.finanzfrage.net/nutzer/{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: flightradar24
+  url_template: https://my.flightradar24.com/{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: flipboard
+  url_template: https://flipboard.com/@{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: football
+  url_template: https://www.rusfootball.info/user/{username}/
+  tags: []
+  country: ''
+  check_type: body_regex
+  positive_status:
+  - 200
+  negative_regex: Пользователь\ с\ таким\ именем\ не\ найден
+- name: fortnitetracker
+  url_template: https://fortnitetracker.com/profile/all/{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: fosstodon
+  url_template: https://fosstodon.org/@{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: framapiaf
+  url_template: https://framapiaf.org/@{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: freelancer
+  url_template: https://www.freelancer.com/u/{username}
+  tags: []
+  country: ''
+  check_type: body_regex
+  positive_status:
+  - 200
+  negative_regex: '"users":\{{\}}'
+- name: frontend_mentor
+  url_template: https://www.frontendmentor.io/profile/{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: freesound
+  url_template: https://freesound.org/people/{username}/
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: gnome_vcs
+  url_template: https://gitlab.gnome.org/{username}
+  tags: []
+  country: ''
+  check_type: body_regex
+  positive_status:
+  - 200
+  negative_regex: <title>Sign\ in
+- name: gamespot
+  url_template: https://www.gamespot.com/profile/{username}/
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: gamefaqs
+  url_template: https://gamefaqs.gamespot.com/community/{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: geeksforgeeks
+  url_template: https://auth.geeksforgeeks.org/user/{username}
+  tags: []
+  country: ''
+  check_type: body_regex
+  positive_status:
+  - 200
+  negative_regex: <title>undefined\ \ \ \|\ GeeksforGeeks\ Profile</title>
+- name: genius_artists
+  url_template: https://genius.com/artists/{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: genius_users
+  url_template: https://genius.com/{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: gesundheitsfrage
+  url_template: https://www.gesundheitsfrage.net/nutzer/{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: getmyuni
+  url_template: https://www.getmyuni.com/user/{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: giant_bomb
+  url_template: https://www.giantbomb.com/profile/{username}/
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: gitbook
+  url_template: https://{username}.gitbook.io/
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: warframe_market
+  url_template: https://warframe.market/profile/{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: gitea
+  url_template: https://gitea.com/{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: gitee
+  url_template: https://gitee.com/{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: gog
+  url_template: https://www.gog.com/u/{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: goodgame
+  url_template: https://goodgame.ru/channel/{username}/
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: google_play
+  url_template: https://play.google.com/store/apps/developer?id={username}
+  tags: []
+  country: ''
+  check_type: body_regex
+  positive_status:
+  - 200
+  negative_regex: the\ requested\ URL\ was\ not\ found\ on\ this\ server
+- name: gradle
+  url_template: https://plugins.gradle.org/u/{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: grailed
+  url_template: https://www.grailed.com/{username}
+  tags: []
+  country: ''
+  check_type: redirect
+  positive_status:
+  - 200
+  negative_status:
+  - 301
+  - 302
+  - 404
+- name: gumroad
+  url_template: https://www.gumroad.com/{username}
+  tags: []
+  country: ''
+  check_type: body_regex
+  positive_status:
+  - 200
+  negative_regex: Page\ not\ found\ \(404\)\ \-\ Gumroad
+- name: gutefrage
+  url_template: https://www.gutefrage.net/nutzer/{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: hackthebox
+  url_template: https://forum.hackthebox.com/u/{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: hackaday
+  url_template: https://hackaday.io/{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: hackenproof_hackers
+  url_template: https://hackenproof.com/hackers/{username}
+  tags: []
+  country: ''
+  check_type: body_regex
+  positive_status:
+  - 200
+  negative_regex: Page\ not\ found
+- name: hackerearth
+  url_template: https://hackerearth.com/@{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: hackersploit
+  url_template: https://forum.hackersploit.org/u/{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: hackmd
+  url_template: https://hackmd.io/@{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: harvard_scholar
+  url_template: https://scholar.harvard.edu/{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: hashnode
+  url_template: https://hashnode.com/@{username}
+  tags: []
+  country: ''
+  check_type: body_regex
+  positive_status:
+  - 200
+  negative_regex: User\ not\ found
+- name: hive_blog
+  url_template: https://hive.blog/@{username}
+  tags: []
+  country: ''
+  check_type: body_regex
+  positive_status:
+  - 200
+  negative_regex: '"error":'
+- name: holopin
+  url_template: https://holopin.io/@{username}
+  tags: []
+  country: ''
+  check_type: body_regex
+  positive_status:
+  - 200
+  negative_regex: 'true'
+- name: houzz
+  url_template: https://houzz.com/user/{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: hubpages
+  url_template: https://hubpages.com/@{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: hudsonrock
+  url_template: https://cavalier.hudsonrock.com/api/json/v2/osint-tools/search-by-username?username={username}
+  tags: []
+  country: ''
+  check_type: body_regex
+  positive_status:
+  - 200
+  negative_regex: This\ username\ is\ not\ associated
+- name: ifttt
+  url_template: https://www.ifttt.com/p/{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: ifunny
+  url_template: https://ifunny.co/user/{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: icons8_community
+  url_template: https://community.icons8.com/u/{username}/summary
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: imgup_cz
+  url_template: https://imgup.cz/{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: imgur
+  url_template: https://imgur.com/user/{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: imood
+  url_template: https://www.imood.com/users/{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: instagram
+  url_template: https://www.instagram.com/{username}/
+  tags: []
+  country: ''
+  check_type: body_regex
+  positive_status:
+  - 200
+  negative_regex: '<title>Instagram</title>\
+
+    '
+- name: instapaper
+  url_template: https://www.instapaper.com/p/{username}
+  tags: []
+  country: ''
+  check_type: body_regex
+  positive_status:
+  - 200
+  negative_regex: <title>Instapaper</title>
+- name: instructables
+  url_template: https://www.instructables.com/member/{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: intigriti
+  url_template: https://app.intigriti.com/profile/{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: ionic_forum
+  url_template: https://forum.ionicframework.com/u/{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: issuu
+  url_template: https://issuu.com/{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: itemfix
+  url_template: https://www.itemfix.com/c/{username}
+  tags: []
+  country: ''
+  check_type: body_regex
+  positive_status:
+  - 200
+  negative_regex: <title>ItemFix\ \-\ Channel:\ </title>
+- name: jellyfin_weblate
+  url_template: https://translate.jellyfin.org/user/{username}/
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: jimdo
+  url_template: https://{username}.jimdosite.com
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: joplin_forum
+  url_template: https://discourse.joplinapp.org/u/{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: jupyter_community_forum
+  url_template: https://discourse.jupyter.org/u/{username}/summary
+  tags: []
+  country: ''
+  check_type: body_regex
+  positive_status:
+  - 200
+  negative_regex: Oops!\ That\ page\ doesn’t\ exist\ or\ is\ private\.
+- name: kaskus
+  url_template: https://www.kaskus.co.id/@{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: kick
+  url_template: https://kick.com/{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: kik
+  url_template: https://kik.me/{username}
+  tags: []
+  country: ''
+  check_type: body_regex
+  positive_status:
+  - 200
+  negative_regex: The\ page\ you\ requested\ was\ not\ found
+- name: kongregate
+  url_template: https://www.kongregate.com/accounts/{username}
+  tags: []
+  country: ''
+  check_type: body_regex
+  positive_status:
+  - 200
+  negative_regex: User\ not\ found
+- name: lor
+  url_template: https://www.linux.org.ru/people/{username}/profile
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: laracast
+  url_template: https://laracasts.com/@{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: launchpad
+  url_template: https://launchpad.net/~{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: lemmyworld
+  url_template: https://lemmy.world/u/{username}
+  tags: []
+  country: ''
+  check_type: body_regex
+  positive_status:
+  - 200
+  negative_regex: <h1>Error!</h1>
+- name: lesswrong
+  url_template: https://www.lesswrong.com/users/{username}
+  tags: []
+  country: ''
+  check_type: redirect
+  positive_status:
+  - 200
+  negative_status:
+  - 301
+  - 302
+  - 404
+- name: librarything
+  url_template: https://www.librarything.com/profile/{username}
+  tags: []
+  country: ''
+  check_type: body_regex
+  positive_status:
+  - 200
+  negative_regex: <p>Error:\ This\ user\ doesn't\ exist</p>
+- name: linkedin
+  url_template: https://linkedin.com/in/{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: linuxfr_org
+  url_template: https://linuxfr.org/users/{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: listed
+  url_template: https://listed.to/@{username}
+  tags: []
+  country: ''
+  check_type: redirect
+  positive_status:
+  - 200
+  negative_status:
+  - 301
+  - 302
+  - 404
+- name: livejournal
+  url_template: https://{username}.livejournal.com
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: loop
+  url_template: https://loopapp.me/profile/{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: lottiefiles
+  url_template: https://lottiefiles.com/{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: mmorpg_forum
+  url_template: https://forums.mmorpg.com/profile/{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: mamot
+  url_template: https://mamot.fr/@{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: memrise
+  url_template: https://community-courses.memrise.com/user/{username}/
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: minecraft
+  url_template: https://api.mojang.com/users/profiles/minecraft/{username}
+  tags: []
+  country: ''
+  check_type: body_regex
+  positive_status:
+  - 200
+  negative_regex: Couldn't\ find\ any\ profile\ with\ name
+- name: mixcloud
+  url_template: https://www.mixcloud.com/{username}/
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: modrinth
+  url_template: https://modrinth.com/user/{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: monkeytype
+  url_template: https://monkeytype.com/profile/{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: motorradfrage
+  url_template: https://www.motorradfrage.net/nutzer/{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: musescore
+  url_template: https://musescore.com/{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: myminifactory
+  url_template: https://www.myminifactory.com/users/{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: mydramalist
+  url_template: https://www.mydramalist.com/profile/{username}
+  tags: []
+  country: ''
+  check_type: body_regex
+  positive_status:
+  - 200
+  negative_regex: The\ requested\ page\ was\ not\ found
+- name: myspace
+  url_template: https://myspace.com/{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: nicommunityforum
+  url_template: https://community.native-instruments.com/profile/{username}
+  tags: []
+  country: ''
+  check_type: body_regex
+  positive_status:
+  - 200
+  negative_regex: The\ page\ you\ were\ looking\ for\ could\ not\ be\ found\.
+- name: namuwiki
+  url_template: https://namu.wiki/w/%EC%82%AC%EC%9A%A9%EC%9E%90:{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: nationstates_nation
+  url_template: https://nationstates.net/nation={username}
+  tags: []
+  country: ''
+  check_type: body_regex
+  positive_status:
+  - 200
+  negative_regex: Was\ this\ your\ nation\?\ It\ may\ have\ ceased\ to\ exist\ due\
+    to\ inactivity,\ but\ can\ rise\ again!
+- name: nationstates_region
+  url_template: https://nationstates.net/region={username}
+  tags: []
+  country: ''
+  check_type: body_regex
+  positive_status:
+  - 200
+  negative_regex: does\ not\ exist\.
+- name: naver
+  url_template: https://blog.naver.com/{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: needrom
+  url_template: https://www.needrom.com/author/{username}/
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: newgrounds
+  url_template: https://{username}.newgrounds.com
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: nextcloud_forum
+  url_template: https://help.nextcloud.com/u/{username}/summary
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: nightbot
+  url_template: https://nightbot.tv/t/{username}/commands
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: ninja_kiwi
+  url_template: https://ninjakiwi.com/profile/{username}
+  tags: []
+  country: ''
+  check_type: redirect
+  positive_status:
+  - 200
+  negative_status:
+  - 301
+  - 302
+  - 404
+- name: nintendolife
+  url_template: https://www.nintendolife.com/users/{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: nitrotype
+  url_template: https://www.nitrotype.com/racer/{username}
+  tags: []
+  country: ''
+  check_type: body_regex
+  positive_status:
+  - 200
+  negative_regex: <title>Nitro\ Type\ \|\ Competitive\ Typing\ Game\ \|\ Race\ Your\
+    Friends</title>
+- name: notabug_org
+  url_template: https://notabug.org/{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: notefolio
+  url_template: https://notefolio.net/{username}
+  tags: []
+  country: ''
+  check_type: body_regex
+  positive_status:
+  - 200
+  negative_regex: <title>노트폴리오</title>
+- name: nothing_community
+  url_template: https://nothing.community/u/{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: nyaa_si
+  url_template: https://nyaa.si/user/{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: observablehq
+  url_template: https://observablehq.com/@{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: open_collective
+  url_template: https://opencollective.com/{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: opengameart
+  url_template: https://opengameart.org/users/{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: odysee
+  url_template: https://odysee.com/@{username}
+  tags: []
+  country: ''
+  check_type: body_regex
+  positive_status:
+  - 200
+  negative_regex: NOT_FOUND
+- name: ok
+  url_template: https://ok.ru/{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: opensource
+  url_template: https://opensource.com/users/{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: ourdjtalk
+  url_template: https://ourdjtalk.com/members?username={username}
+  tags: []
+  country: ''
+  check_type: body_regex
+  positive_status:
+  - 200
+  negative_regex: The\ specified\ member\ cannot\ be\ found
+- name: outgress
+  url_template: https://outgress.com/agents/{username}
+  tags: []
+  country: ''
+  check_type: body_regex
+  positive_status:
+  - 200
+  negative_regex: Outgress\ \-\ Error
+- name: psnprofiles_com
+  url_template: https://psnprofiles.com/{username}
+  tags: []
+  country: ''
+  check_type: redirect
+  positive_status:
+  - 200
+  negative_status:
+  - 301
+  - 302
+  - 404
+- name: packagist
+  url_template: https://packagist.org/packages/{username}/
+  tags: []
+  country: ''
+  check_type: redirect
+  positive_status:
+  - 200
+  negative_status:
+  - 301
+  - 302
+  - 404
+- name: pastebin
+  url_template: https://pastebin.com/u/{username}
+  tags: []
+  country: ''
+  check_type: body_regex
+  positive_status:
+  - 200
+  negative_regex: Not\ Found\ \(\#404\)
+- name: pentesterlab
+  url_template: https://pentesterlab.com/profile/{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: hotukdeals
+  url_template: https://www.hotukdeals.com/profile/{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: mydealz
+  url_template: https://www.mydealz.de/profile/{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: chollometro
+  url_template: https://www.chollometro.com/profile/{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: peppernl
+  url_template: https://nl.pepper.com/profile/{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: pepperpl
+  url_template: https://www.pepper.pl/profile/{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: preisjaeger
+  url_template: https://www.preisjaeger.at/profile/{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: pepperdeals
+  url_template: https://www.pepperdeals.se/profile/{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: pepperealsus
+  url_template: https://www.pepperdeals.com/profile/{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: promodescuentos
+  url_template: https://www.promodescuentos.com/profile/{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: pinkbike
+  url_template: https://www.pinkbike.com/u/{username}/
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: pixelfed_social
+  url_template: https://pixelfed.social/{username}/
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: playstrategy
+  url_template: https://playstrategy.org/@/{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: plurk
+  url_template: https://www.plurk.com/{username}
+  tags: []
+  country: ''
+  check_type: body_regex
+  positive_status:
+  - 200
+  negative_regex: User\ Not\ Found!
+- name: pokemon_showdown
+  url_template: https://pokemonshowdown.com/users/{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: polarsteps
+  url_template: https://polarsteps.com/{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: polygon
+  url_template: https://www.polygon.com/users/{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: postype
+  url_template: https://www.postype.com/@{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: programming_dev
+  url_template: https://programming.dev/u/{username}
+  tags: []
+  country: ''
+  check_type: body_regex
+  positive_status:
+  - 200
+  negative_regex: Error!
+- name: pychess
+  url_template: https://www.pychess.org/@/{username}
+  tags: []
+  country: ''
+  check_type: body_regex
+  positive_status:
+  - 200
+  negative_regex: '404'
+- name: promodj
+  url_template: https://promodj.com/{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: pronouns_page
+  url_template: https://pronouns.page/@{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: proza_ru
+  url_template: https://proza.ru/avtor/{username}
+  tags: []
+  country: ''
+  check_type: body_regex
+  positive_status:
+  - 200
+  negative_regex: Автор\ не\ найден
+- name: python_org_discussions
+  url_template: https://discuss.python.org/u/{username}/summary
+  tags: []
+  country: ''
+  check_type: body_regex
+  positive_status:
+  - 200
+  negative_regex: Oops!\ That\ page\ doesn’t\ exist\ or\ is\ private\.
+- name: rajce_net
+  url_template: https://{username}.rajce.idnes.cz/
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: rarible
+  url_template: https://rarible.com/marketplace/api/v4/urls/{username}
+  tags: []
+  country: ''
+  check_type: redirect
+  positive_status:
+  - 200
+  negative_status:
+  - 301
+  - 302
+  - 404
+- name: rate_your_music
+  url_template: https://rateyourmusic.com/~{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: rclone_forum
+  url_template: https://forum.rclone.org/u/{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: redbubble
+  url_template: https://www.redbubble.com/people/{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: realmeye
+  url_template: https://www.realmeye.com/player/{username}
+  tags: []
+  country: ''
+  check_type: body_regex
+  positive_status:
+  - 200
+  negative_regex: 'Sorry,\ but\ we\ either:'
+- name: reisefrage
+  url_template: https://www.reisefrage.net/nutzer/{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: replicate
+  url_template: https://replicate.com/{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: researchgate
+  url_template: https://www.researchgate.net/profile/{username}
+  tags: []
+  country: ''
+  check_type: redirect
+  positive_status:
+  - 200
+  negative_status:
+  - 301
+  - 302
+  - 404
+- name: reverbnation
+  url_template: https://www.reverbnation.com/{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: roblox
+  url_template: https://www.roblox.com/user.aspx?username={username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: royalcams
+  url_template: https://royalcams.com/profile/{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: ruby_forums
+  url_template: https://ruby-forum.com/u/{username}/summary
+  tags: []
+  country: ''
+  check_type: body_regex
+  positive_status:
+  - 200
+  negative_regex: Oops!\ That\ page\ doesn’t\ exist\ or\ is\ private\.
+- name: rubygems
+  url_template: https://rubygems.org/profiles/{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: rumble
+  url_template: https://rumble.com/user/{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: runescape
+  url_template: https://apps.runescape.com/runemetrics/app/overview/player/{username}
+  tags: []
+  country: ''
+  check_type: body_regex
+  positive_status:
+  - 200
+  negative_regex: \{{"error":"NO_PROFILE","loggedIn":"false"\}}
+- name: rutube
+  url_template: https://rutube.ru/u/{username}/
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: swapd
+  url_template: https://swapd.co/u/{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: sbazar_cz
+  url_template: https://www.sbazar.cz/{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: scratch
+  url_template: https://scratch.mit.edu/users/{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: scribd
+  url_template: https://www.scribd.com/{username}
+  tags: []
+  country: ''
+  check_type: body_regex
+  positive_status:
+  - 200
+  negative_regex: Page\ not\ found
+- name: seoforum
+  url_template: https://seoforum.com/@{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: shelf
+  url_template: https://www.shelf.im/{username}
+  tags: []
+  country: ''
+  check_type: body_regex
+  positive_status:
+  - 200
+  negative_regex: User\ Not\ Found
+- name: shikimori
+  url_template: https://shikimori.io/{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: shitpostbot5000
+  url_template: https://www.shitpostbot.com/user/{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: signal
+  url_template: https://community.signalusers.org/u/{username}
+  tags: []
+  country: ''
+  check_type: body_regex
+  positive_status:
+  - 200
+  negative_regex: Oops!\ That\ page\ doesn’t\ exist\ or\ is\ private\.
+- name: sketchfab
+  url_template: https://sketchfab.com/{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: slack
+  url_template: https://{username}.slack.com
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: slant
+  url_template: https://www.slant.co/users/{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: slashdot
+  url_template: https://slashdot.org/~{username}
+  tags: []
+  country: ''
+  check_type: body_regex
+  positive_status:
+  - 200
+  negative_regex: user\ you\ requested\ does\ not\ exist
+- name: slides
+  url_template: https://slides.com/{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: smugmug
+  url_template: https://{username}.smugmug.com
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: smule
+  url_template: https://www.smule.com/{username}
+  tags: []
+  country: ''
+  check_type: body_regex
+  positive_status:
+  - 200
+  negative_regex: Smule\ \|\ Page\ Not\ Found\ \(404\)
+- name: snapchat
+  url_template: https://www.snapchat.com/add/{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: soop
+  url_template: https://www.sooplive.co.kr/station/{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: spacehey
+  url_template: https://spacehey.com/{username}
+  tags: []
+  country: ''
+  check_type: body_regex
+  positive_status:
+  - 200
+  negative_regex: Not\ Found\ \(Error\ 404\)\ \|\ SpaceHey
+- name: soylentnews
+  url_template: https://soylentnews.org/~{username}
+  tags: []
+  country: ''
+  check_type: body_regex
+  positive_status:
+  - 200
+  negative_regex: The\ user\ you\ requested\ does\ not\ exist,\ no\ matter\ how\ much\
+    you\ wish\ this\ might\ be\ the\ case\.
+- name: speedrun_com
+  url_template: https://www.speedrun.com/users/{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: spells8
+  url_template: https://forum.spells8.com/u/{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: splice
+  url_template: https://splice.com/{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: sporcle
+  url_template: https://www.sporcle.com/user/{username}/people
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: sportlerfrage
+  url_template: https://www.sportlerfrage.net/nutzer/{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: spotify
+  url_template: https://open.spotify.com/user/{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: star_citizen
+  url_template: https://robertsspaceindustries.com/citizens/{username}
+  tags: []
+  country: ''
+  check_type: body_regex
+  positive_status:
+  - 200
+  negative_regex: '404'
+- name: status_cafe
+  url_template: https://status.cafe/users/{username}
+  tags: []
+  country: ''
+  check_type: body_regex
+  positive_status:
+  - 200
+  negative_regex: Page\ Not\ Found
+- name: steam_community_group
+  url_template: https://steamcommunity.com/groups/{username}
+  tags: []
+  country: ''
+  check_type: body_regex
+  positive_status:
+  - 200
+  negative_regex: No\ group\ could\ be\ retrieved\ for\ the\ given\ URL
+- name: steam_community_user
+  url_template: https://steamcommunity.com/id/{username}/
+  tags: []
+  country: ''
+  check_type: body_regex
+  positive_status:
+  - 200
+  negative_regex: The\ specified\ profile\ could\ not\ be\ found
+- name: stihi_ru
+  url_template: https://stihi.ru/avtor/{username}
+  tags: []
+  country: ''
+  check_type: body_regex
+  positive_status:
+  - 200
+  negative_regex: Автор\ не\ найден
+- name: strava
+  url_template: https://www.strava.com/athletes/{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: sublimeforum
+  url_template: https://forum.sublimetext.com/u/{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: tabnews
+  url_template: https://www.tabnews.com.br/{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: tetr_io
+  url_template: https://ch.tetr.io/u/{username}
+  tags: []
+  country: ''
+  check_type: body_regex
+  positive_status:
+  - 200
+  negative_regex: No\ such\ user!
+- name: themoviedb
+  url_template: https://www.themoviedb.org/u/{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: tiktok
+  url_template: https://www.tiktok.com/@{username}
+  tags: []
+  country: ''
+  check_type: body_regex
+  positive_status:
+  - 200
+  negative_regex: '"statusCode":10221'
+- name: tilde_club
+  url_template: https://tilde.club/~{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: tiendanube
+  url_template: https://{username}.mitiendanube.com/
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: topcoder
+  url_template: https://profiles.topcoder.com/{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: topmate
+  url_template: https://topmate.io/{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: traktrain
+  url_template: https://traktrain.com/{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: tellonym_me
+  url_template: https://tellonym.me/{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: tenchat
+  url_template: https://tenchat.ru/{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: tenor
+  url_template: https://tenor.com/users/{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: terraria_forums
+  url_template: https://forums.terraria.org/index.php?search/42798315/&c[users]={username}&o=relevance
+  tags: []
+  country: ''
+  check_type: body_regex
+  positive_status:
+  - 200
+  negative_regex: The\ following\ members\ could\ not\ be\ found
+- name: themeforest
+  url_template: https://themeforest.net/user/{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: tistory
+  url_template: https://{username}.tistory.com/
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: tradingview
+  url_template: https://www.tradingview.com/u/{username}/
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: trashboxru
+  url_template: https://trashbox.ru/users/{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: trawelling
+  url_template: https://traewelling.de/@{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: trello
+  url_template: https://trello.com/{username}
+  tags: []
+  country: ''
+  check_type: body_regex
+  positive_status:
+  - 200
+  negative_regex: model\ not\ found
+- name: tuna
+  url_template: https://tuna.voicemod.net/user/{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: tweakers
+  url_template: https://tweakers.net/gallery/{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: trovo
+  url_template: https://trovo.live/s/{username}/
+  tags: []
+  country: ''
+  check_type: body_regex
+  positive_status:
+  - 200
+  negative_regex: Uh\ Ohhh\.\.\.
+- name: twitter
+  url_template: https://x.com/{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: typeracer
+  url_template: https://data.typeracer.com/pit/profile?user={username}
+  tags: []
+  country: ''
+  check_type: body_regex
+  positive_status:
+  - 200
+  negative_regex: Profile\ Not\ Found
+- name: ultimate_guitar
+  url_template: https://ultimate-guitar.com/u/{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: untappd
+  url_template: https://untappd.com/user/{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: valorant_forums
+  url_template: https://valorantforums.com/u/{username}
+  tags: []
+  country: ''
+  check_type: body_regex
+  positive_status:
+  - 200
+  negative_regex: The\ page\ you\ requested\ could\ not\ be\ found\.
+- name: vsco
+  url_template: https://vsco.co/{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: velog
+  url_template: https://velog.io/@{username}/posts
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: venmo
+  url_template: https://account.venmo.com/u/{username}
+  tags: []
+  country: ''
+  check_type: body_regex
+  positive_status:
+  - 200
+  negative_regex: Venmo\ \|\ Page\ Not\ Found
+- name: vero
+  url_template: https://vero.co/{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: viblo
+  url_template: https://viblo.asia/u/{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: virustotal
+  url_template: https://www.virustotal.com/gui/user/{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: vlr
+  url_template: https://www.vlr.gg/user/{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: wellfound
+  url_template: https://wellfound.com/u/{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: wicg_forum
+  url_template: https://discourse.wicg.io/u/{username}/summary
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: wakatime
+  url_template: https://wakatime.com/@{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: warrior_forum
+  url_template: https://www.warriorforum.com/members/{username}.html
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: wattpad
+  url_template: https://www.wattpad.com/user/{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: webnode
+  url_template: https://{username}.webnode.cz/
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: weblate
+  url_template: https://hosted.weblate.org/user/{username}/
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: weebly
+  url_template: https://{username}.weebly.com/
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: wikidot
+  url_template: https://www.wikidot.com/user:info/{username}
+  tags: []
+  country: ''
+  check_type: body_regex
+  positive_status:
+  - 200
+  negative_regex: User\ does\ not\ exist\.
+- name: windy
+  url_template: https://community.windy.com/user/{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: wix
+  url_template: https://{username}.wix.com
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: wolframalphaforum
+  url_template: https://community.wolfram.com/web/{username}/home
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: wordpress
+  url_template: https://{username}.wordpress.com/
+  tags: []
+  country: ''
+  check_type: redirect
+  positive_status:
+  - 200
+  negative_status:
+  - 301
+  - 302
+  - 404
+- name: wordpressorg
+  url_template: https://profiles.wordpress.org/{username}/
+  tags: []
+  country: ''
+  check_type: redirect
+  positive_status:
+  - 200
+  negative_status:
+  - 301
+  - 302
+  - 404
+- name: wordnik
+  url_template: https://www.wordnik.com/users/{username}
+  tags: []
+  country: ''
+  check_type: body_regex
+  positive_status:
+  - 200
+  negative_regex: Page\ Not\ Found
+- name: wykop
+  url_template: https://www.wykop.pl/ludzie/{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: xbox_gamertag
+  url_template: https://xboxgamertag.com/search/{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404
+- name: yandexmusic
+  url_template: https://music.yandex/users/{username}/playlists
+  tags: []
+  country: ''
+  check_type: body_regex
+  positive_status:
+  - 200
+  negative_regex: Ошибка\ 404
+- name: yeswehack
+  url_template: https://yeswehack.com/hunters/{username}
+  tags: []
+  country: ''
+  check_type: status_code
+  positive_status:
+  - 200
+  negative_status:
+  - 404

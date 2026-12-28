@@ -1,0 +1,49 @@
+app:
+  locale: ru
+  profile: standard
+  out_dir: ./output
+  log_level: INFO
+  log_dir: ./logs
+  redact_logs: false
+
+net:
+  timeout: 7.0
+  retries: 3
+  backoff_base: 0.5
+  max_concurrency: 30
+  max_concurrency_per_host: 4
+  user_agent_rotation: true
+  verify_tls: true
+  proxy:
+    enabled: false
+    list_file: null
+    health_check_url: https://api.ipify.org?format=json
+    health_check_interval: 300
+
+cache:
+  enabled: true
+  path: ./cache/scout.sqlite
+  ttl_seconds: 86400
+
+secrets:
+  hibp_api_key: ${HIBP_API_KEY}
+  shodan_api_key: ${SHODAN_API_KEY}
+  virustotal_api_key: ${VIRUSTOTAL_API_KEY}
+  urlscan_api_key: ${URLSCAN_API_KEY}
+  numverify_api_key: ${NUMVERIFY_API_KEY}
+
+modules:
+  username:
+    sites_file: null
+    sites_limit: 400
+  email:
+    services_file: null
+    enable_hibp: true
+    local_dump_path: null
+  domain:
+    enable_ct: true
+    subdomain_wordlist: null
+
+ethics:
+  disclaimer: "Данные собраны из открытых источников. Используйте ответственно и исключительно в рамках закона."
+  require_ack: false

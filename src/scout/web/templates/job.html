@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.75rem;">
+    <div>
+      <h2 style="margin-bottom:0.25rem;">Job <code>{{ job_id }}</code></h2>
+      <span id="job-status" class="badge badge-{{ status }}">{{ status }}</span>
+    </div>
+    <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+      <a class="btn btn-ghost" href="/api/v1/jobs/{{ job_id }}/export/json" target="_blank">JSON</a>
+      <a class="btn btn-ghost" href="/api/v1/jobs/{{ job_id }}/export/html" target="_blank">HTML</a>
+      <a class="btn btn-ghost" href="/api/v1/jobs/{{ job_id }}/export/md" target="_blank">Markdown</a>
+      <a class="btn btn-ghost" href="/api/v1/jobs/{{ job_id }}/export/csv" target="_blank">CSV</a>
+    </div>
+  </div>
+  <div id="live-log" style="margin-top:0.75rem;color:var(--muted);font-size:0.85rem;"></div>
+</div>
+
+{% if report %}
+  <div class="card">
+    <p style="color:var(--muted);margin-top:0;">{{ report.disclaimer }}</p>
+    {% for mod in report.modules %}
+    <div style="margin-bottom:1.25rem;padding-top:0.75rem;border-top:1px solid var(--border);">
+      <h3>{{ mod.module }} <small style="color:var(--muted);">({{ mod.query }}) &mdash; {{ mod.duration_ms }} ms</small></h3>
+      <pre>{{ mod.summary | tojson(indent=2) }}</pre>
+      {% if mod.findings %}
+      <details>
+        <summary style="cursor:pointer;color:var(--accent);margin:0.5rem 0;">Findings ({{ mod.findings | length }})</summary>
+        <pre>{{ mod.findings | tojson(indent=2) }}</pre>
+      </details>
+      {% endif %}
+    </div>
+    {% endfor %}
+  </div>
+{% else %}
+  <div class="card">
+    <p style="color:var(--muted);">Job is running... this page will reload automatically upon completion.</p>
+  </div>
+  <script>
+    const es = new EventSource('/api/v1/jobs/{{ job_id }}/events');
+    const logEl = document.getElementById('live-log');
+    es.onmessage = (e) => {
+      const data = JSON.parse(e.data);
+      if (data.type === 'progress') {
+        logEl.textContent = `${data.module}: ${data.done}/${data.total} ${data.message || ''}`;
+      } else if (data.type === 'done') {
+        es.close();
+        window.location.reload();
+      }
+    };
+  </script>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Scout — OSINT Framework</title>
+  <style>
+    :root {
+      --bg: #0b1120; --surface: #111827; --card: #1e293b; --border: #334155;
+      --text: #f1f5f9; --muted: #94a3b8; --accent: #38bdf8;
+      --ok: #22c55e; --warn: #f59e0b; --err: #ef4444;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg); color: var(--text); min-height: 100vh;
+    }
+    nav {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0.9rem 1.5rem; background: var(--surface); border-bottom: 1px solid var(--border);
+      flex-wrap: wrap; gap: 0.75rem;
+    }
+    .brand { font-weight: 700; font-size: 1.15rem; color: var(--accent); text-decoration: none; }
+    .nav-links { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.92rem; }
+    .nav-links a:hover { color: var(--text); }
+    main { max-width: 1120px; margin: 1.5rem auto; padding: 0 1rem 3rem; }
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 1.25rem; margin-bottom: 1.25rem;
+    }
+    h1, h2 { margin-top: 0; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; }
+    label { display: block; font-size: 0.85rem; color: var(--muted); margin-bottom: 0.35rem; }
+    input, select {
+      width: 100%; padding: 0.6rem 0.75rem; border-radius: 8px;
+      border: 1px solid var(--border); background: var(--bg); color: var(--text); font-size: 0.95rem;
+    }
+    button, .btn {
+      display: inline-block; padding: 0.6rem 1.1rem; border-radius: 8px; border: none;
+      background: var(--accent); color: #0b1120; font-weight: 600; cursor: pointer;
+      text-decoration: none; font-size: 0.9rem;
+    }
+    .btn-ghost { background: transparent; border: 1px solid var(--border); color: var(--text); }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    th, td { text-align: left; padding: 0.55rem; border-bottom: 1px solid var(--border); }
+    th { color: var(--muted); }
+    code, pre { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
+    pre { background: var(--bg); padding: 0.75rem; border-radius: 8px; overflow-x: auto; font-size: 0.82rem; }
+    .badge { padding: 0.15rem 0.55rem; border-radius: 999px; font-size: 0.75rem; font-weight: 600; }
+    .badge-ok, .badge-completed { background: rgba(34,197,94,0.18); color: var(--ok); }
+    .badge-running, .badge-pending, .badge-partial { background: rgba(245,158,11,0.18); color: var(--warn); }
+    .badge-failed, .badge-error { background: rgba(239,68,68,0.18); color: var(--err); }
+  </style>
+</head>
+<body>
+  <nav>
+    <a class="brand" href="/">Scout <span style="font-size:0.75rem;color:var(--muted);">v{{ version }}</span></a>
+    <div class="nav-links">
+      <a href="/">Dashboard</a>
+      <a href="/plugins">Plugins</a>
+      <a href="/settings">Settings</a>
+      <a href="/docs" target="_blank">OpenAPI</a>
+    </div>
+  </nav>
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

@@ -1,0 +1,11 @@
+name: image
+version: 1.0.0
+api_version: ">=1.0,<2.0"
+description: "Image forensics: magic-bytes type, EXIF/GPS/XMP metadata, MD5/SHA1/SHA256/pHash, metadata stripping"
+inputs: [image]
+requires_keys: []
+profiles:
+  quick:    {timeout: 5}
+  standard: {timeout: 7}
+  deep:     {timeout: 10}
+  stealth:  {timeout: 12}

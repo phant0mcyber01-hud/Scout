@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  <h2>Active Configuration (Secrets Masked)</h2>
+  <pre>{{ config | tojson(indent=2) }}</pre>
+</div>
+{% endblock %}

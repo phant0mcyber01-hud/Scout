@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="grid" style="margin-bottom:1.25rem;">
+  <div class="card">
+    <div style="color:var(--muted);font-size:0.8rem;">Active Cache Entries</div>
+    <div style="font-size:1.6rem;font-weight:700;">{{ stats.entries_active }}</div>
+  </div>
+  <div class="card">
+    <div style="color:var(--muted);font-size:0.8rem;">Recorded Jobs</div>
+    <div style="font-size:1.6rem;font-weight:700;">{{ stats.jobs_recorded }}</div>
+  </div>
+  <div class="card">
+    <div style="color:var(--muted);font-size:0.8rem;">Cache DB Size</div>
+    <div style="font-size:1.6rem;font-weight:700;">{{ (stats.size_bytes / 1024) | round(1) }} KB</div>
+  </div>
+</div>
+
+<div class="card">
+  <h2>New Investigation</h2>
+  <form method="post" action="/jobs/launch">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}" />
+    <div class="grid">
+      <div>
+        <label for="input_type">Target Type</label>
+        <select id="input_type" name="input_type" required>
+          <option value="username">Username</option>
+          <option value="email">Email</option>
+          <option value="phone">Phone</option>
+          <option value="domain">Domain</option>
+          <option value="image">Image Path</option>
+        </select>
+      </div>
+      <div>
+        <label for="value">Identifier(s) (comma-separated)</label>
+        <input id="value" name="value" placeholder="alice,bob / +14155552671,+442079460958" required />
+      </div>
+      <div>
+        <label for="profile">Profile</label>
+        <select id="profile" name="profile">
+          <option value="quick">quick</option>
+          <option value="standard" selected>standard</option>
+          <option value="deep">deep</option>
+          <option value="stealth">stealth</option>
+        </select>
+      </div>
+      <div>
+        <label for="redact">Redact Fields (optional)</label>
+        <input id="redact" name="redact" placeholder="email,phone" />
+      </div>
+    </div>
+    <div style="margin-top:1rem;">
+      <button type="submit">Run Scout</button>
+    </div>
+  </form>
+</div>
+
+<div class="card">
+  <h2>Recent Jobs</h2>
+  {% if recent_jobs %}
+  <table>
+    <thead>
+      <tr><th>Job ID</th><th>Profile</th><th>Status</th><th>Targets</th><th>Duration</th></tr>
+    </thead>
+    <tbody>
+      {% for job in recent_jobs %}
+      <tr>
+        <td><a href="/jobs/{{ job.job_id }}" style="color:var(--accent);">{{ job.job_id[:8] }}</a></td>
+        <td>{{ job.profile }}</td>
+        <td><span class="badge badge-{{ job.status }}">{{ job.status }}</span></td>
+        <td>{% for q in job.queries %}<code>{{ q.type }}:{{ q.value }}</code> {% endfor %}</td>
+        <td>{{ job.duration_ms }} ms</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p style="color:var(--muted);">No jobs recorded yet.</p>
+  {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,11 @@
+name: phone
+version: 1.1.0
+api_version: ">=1.0,<2.0"
+description: "Phone OSINT: E.164/carrier/region/line type, messenger deep-links, and PhoneInfoga-style Google Dorks"
+inputs: [phone]
+requires_keys: []
+profiles:
+  quick:    {timeout: 5}
+  standard: {timeout: 7}
+  deep:     {timeout: 10}
+  stealth:  {timeout: 12}

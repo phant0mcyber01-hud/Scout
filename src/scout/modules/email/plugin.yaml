@@ -1,0 +1,11 @@
+name: email
+version: 1.0.0
+api_version: ">=1.0,<2.0"
+description: "Email validation, DNS MX/SPF/DMARC, HIBP v3 breaches, and public service checks"
+inputs: [email]
+requires_keys: []
+profiles:
+  quick:    {timeout: 5}
+  standard: {timeout: 7}
+  deep:     {timeout: 10}
+  stealth:  {timeout: 12}

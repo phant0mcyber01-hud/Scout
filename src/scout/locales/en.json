@@ -1,0 +1,12 @@
+{
+  "app_tagline": "Scout — modular OSINT framework",
+  "starting_job": "Starting job {job_id} (profile: {profile})",
+  "dry_run_plan": "Execution plan preview (--dry-run)",
+  "no_modules_matched": "No matching modules found for the provided targets.",
+  "job_completed": "Job completed in {duration_ms} ms",
+  "report_saved": "Report saved: {path}",
+  "cache_purged": "Cache purged (removed entries: {count})",
+  "insecure_warning": "WARNING: TLS certificate verification is disabled (--insecure).",
+  "disclaimer": "Data collected from public open sources. Use responsibly and strictly within the law.",
+  "interrupted": "Interrupted by user. Performing graceful shutdown..."
+}

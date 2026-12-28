@@ -1,0 +1,11 @@
+name: domain
+version: 1.0.0
+api_version: ">=1.0,<2.0"
+description: "Domain intelligence: RDAP/WHOIS, async DNS, crt.sh CT logs, SSL, redirects, headers"
+inputs: [domain]
+requires_keys: []
+profiles:
+  quick:    {timeout: 5}
+  standard: {timeout: 7}
+  deep:     {timeout: 10}
+  stealth:  {timeout: 12}

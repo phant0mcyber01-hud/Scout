@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Scout Report — {{ report.job_id[:8] }}</title>
+  <style>
+    :root {
+      --bg: #0f172a; --surface: #1e293b; --border: #334155;
+      --text: #e2e8f0; --muted: #94a3b8; --accent: #38bdf8;
+      --ok: #22c55e; --warn: #f59e0b; --err: #ef4444;
+    }
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg: #f8fafc; --surface: #ffffff; --border: #e2e8f0;
+        --text: #0f172a; --muted: #64748b; --accent: #0284c7;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; padding: 2rem 1rem;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg); color: var(--text); line-height: 1.5;
+    }
+    .container { max-width: 1100px; margin: 0 auto; }
+    header {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 12px; padding: 1.5rem; margin-bottom: 1.5rem;
+    }
+    h1 { margin: 0 0 0.5rem; font-size: 1.6rem; color: var(--accent); }
+    .meta-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 0.75rem; margin-top: 1rem; font-size: 0.9rem;
+    }
+    .meta-item { background: var(--bg); padding: 0.6rem 0.8rem; border-radius: 8px; border: 1px solid var(--border); }
+    .meta-item span { display: block; font-size: 0.75rem; color: var(--muted); }
+    .disclaimer {
+      border-left: 4px solid var(--warn); background: var(--surface);
+      padding: 0.9rem 1.2rem; border-radius: 8px; margin-bottom: 1.5rem;
+      font-size: 0.9rem; color: var(--muted);
+    }
+    .module-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 12px; padding: 1.25rem; margin-bottom: 1.25rem;
+    }
+    .module-header {
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.75rem;
+    }
+    .badge {
+      display: inline-block; padding: 0.15rem 0.6rem; border-radius: 999px;
+      font-size: 0.75rem; font-weight: 600; text-transform: uppercase;
+    }
+    .badge-ok { background: rgba(34,197,94,0.18); color: var(--ok); }
+    .badge-partial, .badge-skipped { background: rgba(245,158,11,0.18); color: var(--warn); }
+    .badge-error { background: rgba(239,68,68,0.18); color: var(--err); }
+    table { width: 100%; border-collapse: collapse; margin-top: 0.75rem; font-size: 0.88rem; }
+    th, td { text-align: left; padding: 0.5rem 0.6rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { color: var(--muted); font-weight: 600; }
+    a { color: var(--accent); text-decoration: none; word-break: break-all; }
+    a:hover { text-decoration: underline; }
+    pre {
+      margin: 0; padding: 0.6rem; background: var(--bg); border-radius: 6px;
+      overflow-x: auto; font-size: 0.8rem; max-height: 280px;
+    }
+    footer { margin-top: 2rem; font-size: 0.8rem; color: var(--muted); text-align: center; }
+    code { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 0.85em; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Scout OSINT Report</h1>
+      <div style="color: var(--muted); font-size: 0.9rem;">
+        Job ID: <code>{{ report.job_id }}</code> &bull; Created: {{ report.created_at }} &bull; Purpose: {{ report.purpose }}
+      </div>
+      <div class="meta-grid">
+        <div class="meta-item"><span>Profile</span><strong>{{ report.profile }}</strong></div>
+        <div class="meta-item"><span>Duration</span><strong>{{ report.meta.duration_ms }} ms</strong></div>
+        <div class="meta-item"><span>Modules Executed</span><strong>{{ report.modules | length }}</strong></div>
+        <div class="meta-item"><span>HTTP Requests</span><strong>{{ report.meta.metrics.requests_total }}</strong></div>
+        <div class="meta-item"><span>Cache Hits</span><strong>{{ report.meta.metrics.cache_hits }}</strong></div>
+        {% if report.meta.redacted_fields %}
+        <div class="meta-item"><span>Redacted</span><strong>{{ report.meta.redacted_fields | join(', ') }}</strong></div>
+        {% endif %}
+      </div>
+    </header>
+
+    <div class="disclaimer">
+      <strong>Disclaimer:</strong> {{ report.disclaimer }}
+    </div>
+
+    {% for mod in report.modules %}
+    <section class="module-card">
+      <div class="module-header">
+        <div>
+          <strong style="font-size: 1.1rem;">{{ mod.module }}</strong>
+          <span style="color: var(--muted);">v{{ mod.version }} &mdash; <code>{{ mod.query }}</code></span>
+          {% if mod.cached %}<span class="badge badge-ok">cached</span>{% endif %}
+        </div>
+        <div>
+          <span class="badge badge-{{ mod.status }}">{{ mod.status }}</span>
+          <span style="color: var(--muted); font-size: 0.85rem; margin-left: 0.5rem;">{{ mod.duration_ms }} ms</span>
+        </div>
+      </div>
+
+      {% if mod.summary %}
+      <pre>{{ mod.summary | tojson(indent=2) }}</pre>
+      {% endif %}
+
+      {% if mod.findings %}
+      <table>
+        <thead>
+          <tr><th>#</th><th>Details</th></tr>
+        </thead>
+        <tbody>
+          {% for f in mod.findings %}
+          <tr>
+            <td style="width: 3rem; color: var(--muted);">{{ loop.index }}</td>
+            <td>
+              {% if f.site and f.url %}
+                <strong>{{ f.site }}</strong> ({{ f.status }}, conf={{ f.confidence }}) &mdash;
+                <a href="{{ f.url }}" target="_blank" rel="noopener noreferrer">{{ f.url }}</a>
+              {% elif f.type == 'presence_links' and f.links %}
+                <strong>Presence Links:</strong>
+                {% for name, link in f.links.items() %}
+                  <div><code>{{ name }}</code>: <a href="{{ link }}" target="_blank" rel="noopener noreferrer">{{ link }}</a></div>
+                {% endfor %}
+              {% elif f.type == 'google_dorks' and f.dorks %}
+                <strong>Search Dorks ({{ f.count }}):</strong>
+                {% for d in f.dorks %}
+                  <div style="margin-top:0.25rem;">
+                    <span class="badge badge-ok">{{ d.category }}</span>
+                    <a href="{{ d.url }}" target="_blank" rel="noopener noreferrer">{{ d.label }}</a>
+                    <div style="color:var(--muted);font-size:0.78rem;"><code>{{ d.query }}</code></div>
+                  </div>
+                {% endfor %}
+              {% else %}
+                <pre>{{ f | tojson(indent=2) }}</pre>
+              {% endif %}
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      {% endif %}
+
+      {% if mod.errors %}
+      <div style="margin-top: 0.75rem; color: var(--err); font-size: 0.88rem;">
+        <strong>Errors:</strong> {{ mod.errors | join('; ') }}
+      </div>
+      {% endif %}
+    </section>
+    {% endfor %}
+
+    <footer>
+      Generated by Scout v{{ report.meta.tool_version }} (Python {{ report.meta.python }}, {{ report.meta.os }})<br />
+      SHA-256 Integrity Hash: <code>{{ report.meta.content_sha256 }}</code>
+    </footer>
+  </div>
+</body>
+</html>

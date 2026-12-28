@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  <h2>Installed Plugins</h2>
+  <table>
+    <thead>
+      <tr><th>Name</th><th>Version</th><th>API Spec</th><th>Inputs</th><th>Status</th><th>Description</th></tr>
+    </thead>
+    <tbody>
+      {% for p in plugins %}
+      <tr>
+        <td><strong>{{ p.name }}</strong></td>
+        <td>{{ p.version }}</td>
+        <td><code>{{ p.api_version }}</code></td>
+        <td><code>{{ p.inputs | join(', ') }}</code></td>
+        <td><span class="badge {{ 'badge-ok' if p.enabled else 'badge-failed' }}">{{ 'enabled' if p.enabled else 'disabled' }}</span></td>
+        <td>{{ p.description }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

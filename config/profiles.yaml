@@ -1,0 +1,35 @@
+quick:
+  timeout: 5.0
+  max_concurrency: 20
+  max_concurrency_per_host: 4
+  retries: 1
+  delay_min: 0.0
+  delay_max: 0.0
+  sites_limit: 150
+
+standard:
+  timeout: 7.0
+  max_concurrency: 30
+  max_concurrency_per_host: 4
+  retries: 2
+  delay_min: 0.0
+  delay_max: 0.05
+  sites_limit: 400
+
+deep:
+  timeout: 10.0
+  max_concurrency: 50
+  max_concurrency_per_host: 6
+  retries: 3
+  delay_min: 0.0
+  delay_max: 0.1
+  sites_limit: 800
+
+stealth:
+  timeout: 12.0
+  max_concurrency: 8
+  max_concurrency_per_host: 2
+  retries: 3
+  delay_min: 0.3
+  delay_max: 1.2
+  sites_limit: 200
