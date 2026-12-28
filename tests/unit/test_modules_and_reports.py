@@ -265,3 +265,41 @@ async def test_ct_logs_strict_subdomain_suffix_and_cache_normalization(
     await orch.execute(JobSpec(queries=[QueryItem(type=InputType.PHONE, value="+14155552671")]))
     rep2 = await orch.execute(JobSpec(queries=[QueryItem(type=InputType.PHONE, value="+1 415-555-2671")]))
     assert rep2.meta.metrics.cache_hits == 1
+
+
+@pytest.mark.asyncio
+async def test_domain_threat_intel_integrations(tmp_config: ScoutConfig) -> None:
+    from scout.core.logging import get_logger
+    from scout.modules.domain import DomainModule
+
+    mod = DomainModule()
+    async with ScoutHttpClient(tmp_config.net) as http:
+        ctx = Context(http=http, cache=None, logger=get_logger("test"), config=tmp_config, job_id="ti-1")
+        # Without keys all three providers skip cleanly
+        assert (await mod._check_shodan("example.com", ctx))["status"] == "skipped"
+        assert (await mod._check_virustotal("example.com", ctx))["status"] == "skipped"
+        assert (await mod._check_urlscan("example.com", ctx))["status"] == "skipped"
+
+        # With VirusTotal key configured, query is executed and parsed
+        cfg_with_key = tmp_config.model_copy(deep=True)
+        cfg_with_key.secrets.virustotal_api_key = "vt-test-key"
+        ctx_vt = Context(http=http, cache=None, logger=get_logger("test"), config=cfg_with_key, job_id="ti-2")
+        with respx.mock() as mock:
+            mock.get("https://www.virustotal.com/api/v3/domains/example.com").mock(
+                return_value=httpx.Response(
+                    200,
+                    json={
+                        "data": {
+                            "attributes": {
+                                "reputation": 10,
+                                "last_analysis_stats": {"harmless": 80, "malicious": 0},
+                                "categories": {"Forcepoint": "information technology"},
+                            }
+                        }
+                    },
+                )
+            )
+            vt = await mod._check_virustotal("example.com", ctx_vt)
+            assert vt["status"] == "ok"
+            assert vt["reputation"] == 10
+            assert vt["last_analysis_stats"]["malicious"] == 0

@@ -1,21 +1,22 @@
 # Scout
 
-**Scout** — быстрая, стабильная, модульная OSINT-платформа с CLI (`scout`), локальным Web-UI (`scout serve`), REST API, SQLite-кэшем и плагинной системой (`scout.sdk`).
+[![CI](https://github.com/phant0mcyber01-hud/Scout/actions/workflows/ci.yml/badge.svg)](https://github.com/phant0mcyber01-hud/Scout/actions/workflows/ci.yml)
+[![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue.svg)](https://www.python.org/downloads/)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+
+**Scout** — быстрая, кроссплатформенная (Windows / Linux / macOS) модульная OSINT-платформа с CLI (`scout`), локальным Web-UI (`scout serve`), REST API, SQLite-кэшем (WAL) и плагинной системой (`scout.sdk`).
 
 > **Дисклеймер:** Данные собираются исключительно из открытых публичных источников. Используйте инструмент ответственно и строго в рамках законодательства.
 
-## Возможности
+## Модули
 
-- **Ядро и оркестрация:** асинхронный оркестратор (`asyncio` + `httpx[http2]`), профили (`quick`, `standard`, `deep`, `stealth`), идемпотентный SQLite-кэш с TTL (WAL mode), circuit breaker, per-host rate limiting, SSRF-защита и graceful shutdown.
-- **Плагинная система и SDK:** автообнаружение модулей через `entry_points` (`scout.plugins`), манифесты `plugin.yaml`, проверка совместимости по semver.
-- **Модули:**
-  - `username` — асинхронная проверка никнеймов по базе сайтов (`sites.yaml`), 3 стратегии детекции (`status_code`, `body_regex`, `redirect`), ротация UA, прокси-пул, пользовательские списки (`--sites-file`).
-  - `email` — валидация RFC 5322, async DNS (`MX`/`SPF`/`DMARC`), HIBP API v3 (пропуск при отсутствии ключа), настраиваемые сервисы (`email_services.yaml`), опциональный локальный поиск по дампам.
-  - `phone` — парсинг `phonenumbers` (E.164, страна, регион, оператор, тип линии), deep-link карта присутствия (WhatsApp/Telegram/Viber/Signal), опциональный Numverify API.
-  - `domain` — RDAP + WHOIS, async DNS (`A`/`AAAA`/`MX`/`TXT`/`NS`/`CNAME`/`SOA`), CT-логи (`crt.sh`), SSL-сертификаты (`cryptography`), HTTP-редиректы, заголовки технологий, `robots.txt` / `sitemap.xml`.
-  - `image` — определение типа по magic-bytes, EXIF (включая GPS), XMP/IPTC, хэши (`MD5`/`SHA1`/`SHA256`/`pHash`), санитизация метаданных (`--strip-metadata`).
-- **Отчёты и экспорт:** единый сводный отчёт `scout report`, форматы JSON (schema v1.0 + SHA-256 подпись), HTML (Jinja2), Markdown, CSV, PDF (опционально через WeasyPrint), маскирование полей (`--redact email,phone`).
-- **Web-UI:** FastAPI + Jinja2 + HTMX, SSE-прогресс, привязка к `127.0.0.1`, опциональный `--auth-token`, CSRF и CSP.
+| Модуль | Версия | Назначение |
+|---|---|---|
+| `username` | `1.0.0` | Асинхронная проверка никнеймов по базе из 450 сайтов (`status_code`, `body_regex`, `redirect`, `header`), ротация 55 User-Agent, прокси-пул, `--sites-file` |
+| `email` | `1.0.0` | Валидация RFC 5322, async DNS (`MX`/`SPF`/`DMARC`), HIBP API v3, публичные сервисы, локальные CSV/SQLite дампы |
+| `phone` | `1.1.0` | Парсинг `phonenumbers` (E.164, страна, регион, оператор, тип линии), messenger deep-links, 15 PhoneInfoga-style Google/DuckDuckGo/Yandex dorks, опциональный Numverify API |
+| `domain` | `1.1.0` | RDAP/WHOIS, async DNS (`A`/`AAAA`/`MX`/`TXT`/`NS`/`CNAME`/`SOA`), CT-логи (`crt.sh`), SSL-сертификаты (`certifi` + `cryptography`), редиректы, заголовки технологий, опциональные Shodan / VirusTotal / URLScan |
+| `image` | `1.0.0` | MIME по magic-bytes, EXIF/GPS/XMP, хэши (`MD5`/`SHA1`/`SHA256`/`pHash`), санитизация метаданных (`--strip-metadata`) |
 
 ## Быстрый старт
 
@@ -40,29 +41,52 @@ source .venv/bin/activate
 pip install -e ".[dev]"
 ```
 
-### Примеры CLI
+### Docker
+```bash
+docker compose up --build
+# Web-UI будет доступен на http://127.0.0.1:8080
+```
+
+## Примеры CLI
 
 ```bash
-scout nick johndoe --profile standard --output html,json
+# Проверка никнеймов, номеров, доменов (поддерживается несколько целей через запятую)
+scout --profile standard nick "torvalds,octocat"
 scout email test@example.com --no-cache --output json
-scout phone +14155552671
+scout phone "+14155552671,+442079460958"
 scout domain example.com --output md
 scout image ./photo.jpg --strip-metadata
-scout report --nick johndoe --email test@example.com --domain example.com --output html,json
+
+# Единый сводный отчёт во все форматы + маскирование PII
+scout --profile standard --output "console,html,json,md,csv" --redact "email,phone" report \
+  --nick torvalds --email test@example.com --phone +14155552671 --domain example.com
+
+# Локальный Web-UI и REST API
 scout serve --host 127.0.0.1 --port 8080
+
+# Управление плагинами, конфигом и кэшем
 scout plugins list
+scout plugins info domain
+scout config get app.profile
+scout config set net.timeout 10
 scout cache stats
 ```
 
-## Конфигурация и секреты
+## Документация
 
-Скопируйте `.env.example` в `.env` и `config/config.example.yaml` в `config/config.yaml`.
-Секреты (API-ключи) никогда не записываются в логи и отчёты; в YAML используются ссылки вида `${HIBP_API_KEY}`.
+- [docs/guide.md](docs/guide.md) — полная пошаговая инструкция пользователя
+- [docs/architecture.md](docs/architecture.md) — архитектура и слои
+- [docs/plugins.md](docs/plugins.md) — разработка плагинов через `scout.sdk` ([пример плагина](examples/scout-plugin-hello/))
+- [docs/config.md](docs/config.md) — конфигурация и секреты (`.env` / `keyring`)
+- [docs/ethics.md](docs/ethics.md) — этика и ограничения
+- [SECURITY.md](SECURITY.md) — встроенные меры безопасности
+- [CONTRIBUTING.md](CONTRIBUTING.md) — руководство для контрибьюторов
+- [CHANGELOG.md](CHANGELOG.md) — история изменений
 
-## Тестирование и качество
+## Проверки и качество
 
 ```bash
-pytest
-ruff check src tests
+ruff check src tests scripts
 mypy
+pytest -v
 ```

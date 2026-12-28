@@ -1,0 +1,14 @@
+services:
+  scout:
+    build: .
+    container_name: scout-osint
+    ports:
+      - "127.0.0.1:8080:8080"
+    env_file:
+      - path: .env
+        required: false
+    volumes:
+      - ./output:/app/output
+      - ./cache:/app/cache
+      - ./logs:/app/logs
+    restart: unless-stopped

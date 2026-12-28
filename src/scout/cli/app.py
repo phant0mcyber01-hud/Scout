@@ -14,6 +14,7 @@ from pathlib import Path
 from typing import Annotated
 
 import typer
+import yaml
 from rich.console import Console
 from rich.panel import Panel
 from rich.progress import BarColumn, Progress, SpinnerColumn, TextColumn, TimeElapsedColumn
@@ -28,6 +29,7 @@ from scout.core.logging import setup_logging
 from scout.core.models import InputType, JobSpec, ModuleStatus, QueryItem, Report
 from scout.core.orchestrator import Orchestrator
 from scout.core.registry import PluginRegistry
+from scout.core.security import set_private_dir_permissions, set_private_permissions
 from scout.report.exporters import export_report
 from scout.report.redactor import redact_report
 
@@ -309,6 +311,17 @@ def _run_job(state: CLIState, queries: list[QueryItem], modules: list[str] | Non
         written = export_report(final_report, file_formats, state.out_dir, redact_fields=state.redact)
         for p in written:
             state.console.print(f"[green]{t('report_saved', state.locale, path=str(p.resolve()))}[/green]")
+        out_path = Path(state.out_dir)
+        out_path.mkdir(parents=True, exist_ok=True)
+        set_private_dir_permissions(out_path)
+        metrics_path = out_path / "metrics.json"
+        metrics_payload = {
+            "job_id": final_report.job_id,
+            "profile": final_report.profile,
+            **final_report.meta.metrics.model_dump(mode="json"),
+        }
+        metrics_path.write_text(json.dumps(metrics_payload, indent=2, ensure_ascii=False), encoding="utf-8")
+        set_private_permissions(metrics_path)
 
     # Exit code per §5
     if any(m.status == ModuleStatus.ERROR for m in report.modules):
@@ -434,11 +447,115 @@ def serve(
     uvicorn.run(web_app, host=host, port=port, log_level="warning" if state.quiet else "info")
 
 
+def _parse_config_value(raw: str) -> object:
+    lowered = raw.strip().lower()
+    if lowered == "true":
+        return True
+    if lowered == "false":
+        return False
+    if lowered in {"null", "none"}:
+        return None
+    try:
+        return int(raw)
+    except ValueError:
+        pass
+    try:
+        return float(raw)
+    except ValueError:
+        return raw
+
+
 @config_app.command("show")
 def config_show(ctx: typer.Context) -> None:
     """Display active configuration with secrets masked."""
     state: CLIState = ctx.obj
     state.console.print_json(json.dumps(state.config.safe_dump(), ensure_ascii=False))
+
+
+@config_app.command("list")
+def config_list(ctx: typer.Context) -> None:
+    """Alias for `config show` — display active configuration with secrets masked."""
+    config_show(ctx)
+
+
+@config_app.command("get")
+def config_get(
+    ctx: typer.Context,
+    key: Annotated[str, typer.Argument(help="Dotted config key (e.g. app.profile, net.timeout)")],
+) -> None:
+    """Read a single configuration value (secrets are masked)."""
+    state: CLIState = ctx.obj
+    data: object = state.config.safe_dump()
+    for part in key.split("."):
+        if isinstance(data, dict) and part in data:
+            data = data[part]
+        else:
+            state.console.print(f"[red]Error:[/red] Unknown config key '{key}'.")
+            raise typer.Exit(int(ExitCode.VALIDATION_ERROR))
+    if isinstance(data, (dict, list)):
+        state.console.print_json(json.dumps(data, ensure_ascii=False))
+    else:
+        typer.echo(str(data))
+
+
+@config_app.command("set")
+def config_set(
+    ctx: typer.Context,
+    key: Annotated[str, typer.Argument(help="Dotted config key (e.g. app.profile, net.timeout)")],
+    value: Annotated[str, typer.Argument(help="New value")],
+    config_file: Annotated[Path | None, typer.Option("--file", help="Target YAML config file")] = None,
+) -> None:
+    """Update a non-secret configuration value in config/config.yaml."""
+    state: CLIState = ctx.obj
+    parts = [p.strip() for p in key.split(".") if p.strip()]
+    if not parts:
+        state.console.print("[red]Error:[/red] Empty config key.")
+        raise typer.Exit(int(ExitCode.VALIDATION_ERROR))
+    if parts[0] == "secrets":
+        state.console.print(
+            "[red]Error:[/red] Refusing to write secrets to YAML in plaintext.\n"
+            "Set secret keys via `.env`, environment variables (e.g. `HIBP_API_KEY`), or system keyring."
+        )
+        raise typer.Exit(int(ExitCode.VALIDATION_ERROR))
+
+    target_path = config_file or Path("config/config.yaml")
+    raw: dict[str, object]
+    if target_path.exists():
+        loaded = yaml.safe_load(target_path.read_text(encoding="utf-8")) or {}
+        if not isinstance(loaded, dict):
+            state.console.print(f"[red]Error:[/red] '{target_path}' must contain a YAML mapping.")
+            raise typer.Exit(int(ExitCode.VALIDATION_ERROR))
+        raw = loaded
+    else:
+        raw = state.config.model_dump()
+        # Never persist actual secret values from environment into YAML
+        raw["secrets"] = {
+            "hibp_api_key": "${HIBP_API_KEY}",
+            "shodan_api_key": "${SHODAN_API_KEY}",
+            "virustotal_api_key": "${VIRUSTOTAL_API_KEY}",
+            "urlscan_api_key": "${URLSCAN_API_KEY}",
+            "numverify_api_key": "${NUMVERIFY_API_KEY}",
+        }
+
+    cursor: dict[str, object] = raw
+    for part in parts[:-1]:
+        existing = cursor.get(part)
+        if not isinstance(existing, dict):
+            existing = {}
+            cursor[part] = existing
+        cursor = existing
+    cursor[parts[-1]] = _parse_config_value(value)
+
+    try:
+        ScoutConfig.model_validate(raw)
+    except Exception as exc:
+        state.console.print(f"[red]Error:[/red] Invalid value for '{key}': {exc}")
+        raise typer.Exit(int(ExitCode.VALIDATION_ERROR)) from exc
+
+    target_path.parent.mkdir(parents=True, exist_ok=True)
+    target_path.write_text(yaml.safe_dump(raw, sort_keys=False, allow_unicode=True), encoding="utf-8")
+    set_private_permissions(target_path)
+    state.console.print(f"[green]Updated {key} = {value} in {target_path}[/green]")
 
 
 @config_app.command("validate")
@@ -469,6 +586,25 @@ def plugins_list(ctx: typer.Context) -> None:
             str(p["description"]),
         )
     state.console.print(table)
+
+
+@plugins_app.command("info")
+def plugins_info(
+    ctx: typer.Context,
+    name: Annotated[str, typer.Argument(help="Plugin name (e.g. username, domain)")],
+) -> None:
+    """Show full manifest metadata for a Scout plugin."""
+    state: CLIState = ctx.obj
+    reg = PluginRegistry()
+    reg.discover(disabled=state.config.modules.disabled)
+    mod = reg.get(name)
+    if mod is None:
+        state.console.print(f"[red]Error:[/red] Plugin '{name}' not found.")
+        raise typer.Exit(int(ExitCode.VALIDATION_ERROR))
+    manifest = mod.manifest().model_dump(mode="json")
+    manifest["enabled"] = reg.is_enabled(name)
+    manifest["priority"] = mod.priority
+    state.console.print_json(json.dumps(manifest, ensure_ascii=False))
 
 
 @cache_app.command("stats")

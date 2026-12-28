@@ -33,6 +33,32 @@ def test_cli_basic_commands(tmp_path: Path, sample_png: Path) -> None:
     assert res.exit_code == 0
     assert "+14155552671" in res.stdout
     assert list(tmp_path.glob("scout_*.json"))
+    assert (tmp_path / "metrics.json").exists()
+
+    # plugins info command
+    res_info = runner.invoke(cli_app, ["--no-color", "plugins", "info", "username"])
+    assert res_info.exit_code == 0
+    assert "username" in res_info.stdout
+    assert "api_version" in res_info.stdout
+
+    # config get/set commands (including refusal to write plaintext secrets)
+    res_get = runner.invoke(cli_app, ["--no-color", "config", "get", "app.profile"])
+    assert res_get.exit_code == 0
+    assert "standard" in res_get.stdout
+
+    cfg_target = tmp_path / "test_config.yaml"
+    res_set = runner.invoke(
+        cli_app, ["--no-color", "config", "set", "net.timeout", "12.5", "--file", str(cfg_target)]
+    )
+    assert res_set.exit_code == 0
+    assert cfg_target.exists()
+    assert "12.5" in cfg_target.read_text(encoding="utf-8")
+
+    res_secret = runner.invoke(
+        cli_app,
+        ["--no-color", "config", "set", "secrets.hibp_api_key", "plaintext_key", "--file", str(cfg_target)],
+    )
+    assert res_secret.exit_code == 1
 
     res = runner.invoke(
         cli_app,

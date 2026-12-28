@@ -23,9 +23,9 @@ _TECH_HEADERS = ("server", "x-powered-by", "x-generator", "x-aspnet-version", "v
 
 class DomainModule(BaseModule):
     name = "domain"
-    version = "1.0.0"
+    version = "1.1.0"
     api_version = ">=1.0,<2.0"
-    description = "Domain intelligence: RDAP/WHOIS, async DNS, crt.sh CT logs, SSL, redirects, headers"
+    description = "Domain intelligence: RDAP/WHOIS, async DNS, crt.sh CT logs, SSL, redirects, headers, threat-intel"
     inputs = {"domain"}
     priority = 40
     _manifest_path = Path(__file__).resolve().parent / "plugin.yaml"
@@ -207,24 +207,112 @@ class DomainModule(BaseModule):
             "has_sitemap_xml": has_sitemap,
         }
 
+    async def _check_shodan(self, domain: str, ctx: Context) -> dict[str, Any]:
+        api_key = ctx.get_secret("shodan")
+        if not api_key:
+            return {"status": "skipped", "reason": "missing_api_key"}
+        try:
+            resp = await ctx.http.get(
+                f"https://api.shodan.io/dns/domain/{domain}?key={api_key}",
+                retries=1,
+            )
+            if resp.status_code != 200:
+                return {"status": "error", "reason": f"http_{resp.status_code}"}
+            data = resp.json()
+            subdomains = data.get("subdomains", [])
+            records = data.get("data", [])
+            return {
+                "status": "ok",
+                "tags": data.get("tags", []),
+                "subdomains": subdomains[:100] if isinstance(subdomains, list) else [],
+                "records_count": len(records) if isinstance(records, list) else 0,
+            }
+        except Exception as exc:
+            return {"status": "error", "reason": str(exc)}
+
+    async def _check_virustotal(self, domain: str, ctx: Context) -> dict[str, Any]:
+        api_key = ctx.get_secret("virustotal")
+        if not api_key:
+            return {"status": "skipped", "reason": "missing_api_key"}
+        try:
+            resp = await ctx.http.get(
+                f"https://www.virustotal.com/api/v3/domains/{domain}",
+                headers={"x-apikey": api_key},
+                retries=1,
+            )
+            if resp.status_code != 200:
+                return {"status": "error", "reason": f"http_{resp.status_code}"}
+            attrs = (resp.json().get("data") or {}).get("attributes") or {}
+            return {
+                "status": "ok",
+                "reputation": attrs.get("reputation"),
+                "last_analysis_stats": attrs.get("last_analysis_stats", {}),
+                "categories": attrs.get("categories", {}),
+            }
+        except Exception as exc:
+            return {"status": "error", "reason": str(exc)}
+
+    async def _check_urlscan(self, domain: str, ctx: Context) -> dict[str, Any]:
+        api_key = ctx.get_secret("urlscan")
+        if not api_key:
+            return {"status": "skipped", "reason": "missing_api_key"}
+        try:
+            resp = await ctx.http.get(
+                f"https://urlscan.io/api/v1/search/?q=domain:{domain}&size=5",
+                headers={"API-Key": api_key},
+                retries=1,
+            )
+            if resp.status_code != 200:
+                return {"status": "error", "reason": f"http_{resp.status_code}"}
+            data = resp.json()
+            results = data.get("results") or []
+            recent = [
+                {
+                    "url": (r.get("page") or {}).get("url"),
+                    "ip": (r.get("page") or {}).get("ip"),
+                    "server": (r.get("page") or {}).get("server"),
+                    "result": r.get("result"),
+                }
+                for r in results[:5]
+                if isinstance(r, dict)
+            ]
+            return {
+                "status": "ok",
+                "total": data.get("total", len(recent)),
+                "recent_scans": recent,
+            }
+        except Exception as exc:
+            return {"status": "error", "reason": str(exc)}
+
     async def run(self, query: str, ctx: Context) -> ModuleResult:
         start = time.perf_counter()
         domain = validate_domain(query)
 
-        dns_records, whois_info, ct_info, ssl_info, http_info = await asyncio.gather(
-            self._query_dns(domain),
-            self._query_rdap_or_whois(domain, ctx),
-            self._query_ct_logs(domain, ctx),
-            self._inspect_ssl(domain),
-            self._probe_http(domain, ctx),
+        dns_records, whois_info, ct_info, ssl_info, http_info, shodan_info, vt_info, urlscan_info = (
+            await asyncio.gather(
+                self._query_dns(domain),
+                self._query_rdap_or_whois(domain, ctx),
+                self._query_ct_logs(domain, ctx),
+                self._inspect_ssl(domain),
+                self._probe_http(domain, ctx),
+                self._check_shodan(domain, ctx),
+                self._check_virustotal(domain, ctx),
+                self._check_urlscan(domain, ctx),
+            )
         )
 
+        threat_intel = {
+            "shodan": shodan_info,
+            "virustotal": vt_info,
+            "urlscan": urlscan_info,
+        }
         findings: list[dict[str, Any]] = [
             {"type": "dns", "records": dns_records},
             {"type": "whois", **whois_info},
             {"type": "ct_logs", **ct_info},
             {"type": "ssl", **ssl_info},
             {"type": "http", **http_info},
+            {"type": "threat_intel", **threat_intel},
         ]
         summary = {
             "domain": domain,
@@ -233,6 +321,7 @@ class DomainModule(BaseModule):
             "ssl_valid": ssl_info.get("status") == "ok",
             "http_alive": bool(http_info.get("alive")),
             "final_url": http_info.get("final_url"),
+            "threat_intel": {k: v["status"] for k, v in threat_intel.items()},
         }
         elapsed_ms = int((time.perf_counter() - start) * 1000)
         return ModuleResult(

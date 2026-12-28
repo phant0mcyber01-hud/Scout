@@ -1,0 +1,17 @@
+[build-system]
+requires = ["hatchling>=1.24.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "scout-plugin-hello"
+version = "0.1.0"
+description = "Minimal example plugin for Scout OSINT framework"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = ["scout-osint>=1.0.0"]
+
+[project.entry-points."scout.plugins"]
+hello = "scout_plugin_hello:HelloModule"
+
+[tool.hatch.build.targets.wheel]
+packages = ["scout_plugin_hello"]

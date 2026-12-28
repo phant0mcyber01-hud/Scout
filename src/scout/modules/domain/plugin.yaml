@@ -1,7 +1,7 @@
 name: domain
-version: 1.0.0
+version: 1.1.0
 api_version: ">=1.0,<2.0"
-description: "Domain intelligence: RDAP/WHOIS, async DNS, crt.sh CT logs, SSL, redirects, headers"
+description: "Domain intelligence: RDAP/WHOIS, async DNS, crt.sh CT logs, SSL, redirects, headers, threat-intel"
 inputs: [domain]
 requires_keys: []
 profiles:

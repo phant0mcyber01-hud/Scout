@@ -1,0 +1,9 @@
+name: hello
+version: 0.1.0
+api_version: ">=1.0,<2.0"
+description: "Minimal example Scout plugin demonstrating BaseModule and entry_points"
+inputs: [username]
+requires_keys: []
+profiles:
+  quick:    {timeout: 5}
+  standard: {timeout: 7}
